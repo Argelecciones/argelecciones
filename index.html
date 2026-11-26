@@ -1,301 +1,571 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Toolbox — @ArgElecciones</title>
-    <meta name="description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino: Congresómetro, D'Hondt, Hare, ElectoAgenda, Radar Electoral y Generador de Hemiciclos.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://argelecciones.netlify.app/">
-    <meta property="og:title" content="@ArgElecciones Toolbox">
-    <meta property="og:description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino.">
-    <meta property="og:image" content="https://argelecciones.netlify.app/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@ArgElecciones Toolbox">
-    <meta name="twitter:description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino.">
-    <meta name="twitter:image" content="https://argelecciones.netlify.app/og-image.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            /* Cambiamos a una paleta general clara, limpia e institucional */
-            --bg-main: #f1f5f9; /* Fondo gris claro suave */
-            --bg-card: #ffffff; /* Tarjetas blancas puras */
-            --text-main: #0f172a; /* Texto principal oscuro */
-            --text-muted: #475569; /* Texto secundario gris */
-            --border-color: #cbd5e1; /* Bordes suaves */
-            
-            /* Identidades de color por herramienta */
-            --color-congreso: #2563eb; /* Azul */
-            --color-calendario: #d97706; /* Amarillo / Ámbar oscuro legible */
-            --color-dhondt: #dc2626; /* Rojo */
-            --color-hare: #16a34a; /* Verde */
-            --color-radar: #06b6d4; /* Celeste / Turquesa para el Radar Electoral */
-            --color-hemicicloarg: #6b21a8;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolbox — @ArgElecciones</title>
+  <meta name="description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino: Base 24, Congresómetro, Electoagenda, Radar Electoral, D'Hondt, Hare y Hemiciclos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://argelecciones.netlify.app/">
+  <meta property="og:title" content="@ArgElecciones Toolbox">
+  <meta property="og:description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino.">
+  <meta property="og:image" content="https://argelecciones.netlify.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@ArgElecciones Toolbox">
+  <meta name="twitter:description" content="Herramientas gratuitas para el análisis electoral y legislativo argentino.">
+  <meta name="twitter:image" content="https://argelecciones.netlify.app/og-image.png">
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        .toolbox-container {
-            max-width: 1000px;
-            width: 100%;
-            padding: 40px 20px;
-            text-align: center;
-        }
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #596579;
+      --border: #e1e6ed;
+      --accent: #1677a8;
+      --icon: #526174;
+      --shadow: 0 3px 12px rgba(15, 23, 42, .045);
+    }
 
-        /* Encabezado */
-        .toolbox-header { margin-bottom: 40px; }
-.toolbox-logo { width: 50px; height: 50px; margin-bottom: 8px; }
-.toolbox-header h1 { font-size: 26px; margin: 0 0 6px 0; }
-.toolbox-header p { font-size: 13px; }
-.toolbox-header { margin-bottom: 25px; }
+    * { box-sizing: border-box; }
 
-        /* Grilla de Herramientas */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-            perspective: 1000px;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 44px 22px 28px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+    }
 
-        /* Tarjeta Base */
-        .tool-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 18px 12px;
-            height: 130px;      /* alto fijo para que el flip se vea prolijo */
-            position: relative;
-            background: transparent;
-            box-shadow: none;
-            border: none;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease-in-out;
-            cursor: pointer;
-        }
+    .toolbox-container {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+    }
 
-        .tool-icon { font-size: 26px; margin-bottom: 8px; }
-.tool-card h3 { font-size: 14px; margin: 0; }
-
-        .tool-card p {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin: 0;
-            line-height: 1.4;
-        }
-        .tool-card {
-    background: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-}
-.card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    text-align: center;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-}
-.tool-card:hover .card-inner {
-    transform: rotateY(180deg);
-}
-.card-front, .card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    padding: 15px;
-    background-color: var(--bg-card);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-}
-.card-back {
-    transform: rotateY(180deg);
-}
-.card-back p {
-    font-size: 12px;
-    color: var(--text-main);
-    line-height: 1.4;
-    margin: 0;
+    .toolbox-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto 36px;
+  padding: 24px 22px;
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle, rgba(22, 119, 168, 0.10) 1px, transparent 1.2px);
+  background-size: 18px 18px;
 }
 
-        /* === Estilos y Hovers Individuales con Colores Propios === */
-
-        /* 1. Congresómetro (Azul) */
-.card-congreso .card-front,
-.card-congreso .card-back {
-    border-color: var(--color-congreso);
+.toolbox-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
 }
-.card-congreso h3 { color: #1e40af; }
 
-        /* 2. Calendómetro (Amarillo) */
-        .card-calendario .card-front,
-        .card-calendario .card-back {
-            border-color: var(--color-calendario);
-        }
-        .card-calendario h3 { color: #92400e; }
-
-        /* 3. D'Hondt (Rojo) */
-        .card-dhondt .card-front,
-        .card-dhondt .card-back {
-            border-color: var(--color-dhondt);
-        }
-        .card-dhondt h3 { color: #991b1b; }
-
-        /* 4. Hare (Verde) */
-        .card-hare .card-front,
-        .card-hare .card-back {
-            border-color: var(--color-hare);
-        }
-        .card-hare h3 { color: #166534; }
-
-        /* 5. Radar Electoral (Celeste/Turquesa) */
-        .card-radar .card-front,
-        .card-radar .card-back {
-            border-color: var(--color-radar);
-        }
-        .card-radar h3 { color: #0891b2; }
-
-        /* 6. Generador de Hemiciclos (Violeta / Púrpura) */
-.card-hemicicloarg .card-front,
-.card-hemicicloarg .card-back {
-    border-color: var(--color-hemicicloarg);
+.toolbox-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 0 4px;
+  margin-left: auto;
+margin-right: auto;
 }
-.card-hemicicloarg h3 { color: #6b21a8; }
 
+.toolbox-word {
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text);
+  width: 100%;
+text-align: center;
+}
 
-        /* Footer */
-        .toolbox-footer {
-            margin-top: 60px;
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
+.toolbox-header p {
+  margin: 0;
+}
 
-        .toolbox-footer a {
-            color: var(--color-congreso);
-            text-decoration: none;
-            font-weight: 600;
-        }
-    </style>
+    .toolbox-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 4vw, 31px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -1.1px;
+    }
+
+    .toolbox-header p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+}
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+	@media (min-width: 769px) {
+  .tool-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+    .tool-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 132px;
+  padding: 20px 18px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.13);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+    .tool-card:hover {
+      border-color: #b8c7d5;
+      box-shadow: 0 7px 20px rgba(15, 23, 42, .075);
+      transform: translateY(-2px);
+    }
+
+    .tool-card:focus-visible {
+      outline: 3px solid rgba(22, 119, 168, .25);
+      outline-offset: 3px;
+    }
+
+    .tool-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      color: var(--icon);
+      background: #f1f4f7;
+      border-radius: 9px;
+    }
+
+    .tool-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tool-copy {
+  min-width: 0;
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-cta {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  color: #1677a8;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: color .18s ease;
+}
+
+.tool-cta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: #1677a8;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: color .18s ease;
+}
+
+.tool-cta span {
+  display: inline-block;
+  transition: transform .18s ease;
+}
+
+.tool-card:hover .tool-cta {
+  text-decoration: underline;
+}
+
+.tool-card:hover .tool-cta span {
+  transform: translateX(3px);
+}
+
+    .tool-card h2 {
+      margin: 1px 0 7px;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -.2px;
+    }
+
+    .tool-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .tool-card.featured {
+      border-color: #cbd8e2;
+      background: #fff;
+    }
+
+    .tool-card.featured .tool-icon {
+      color: var(--accent);
+      background: #eaf3f8;
+    }
+
+    .toolbox-footer {
+      margin-top: 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .toolbox-footer a {
+      color: #236b91;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .toolbox-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 30px 15px 22px; }
+      .toolbox-header { margin-bottom: 27px; }
+      .tools-grid { grid-template-columns: 1fr; gap: 11px; }
+      .tool-card { min-height: 0; padding: 17px 16px; }
+      .toolbox-footer { margin-top: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool-card { transition: none; }
+      .tool-card:hover { transform: none; }
+    }
+	/* Alineación inferior de las llamadas a la acción */
+.tool-card {
+  align-items: stretch;
+}
+
+.tool-icon {
+  align-self: flex-start;
+}
+
+.tool-copy {
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.tool-cta {
+  margin-top: auto !important;
+  padding-top: 12px;
+}
+.tool-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  animation: radar-pulse 2s infinite;
+}
+
+@keyframes radar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+.tool-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #F0FDF4;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22C55E;
+  animation: radar-pulse 1.5s infinite;
+}
+
+@keyframes radar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+/* Electoagenda: indicador de exportación a calendario */
+.tool-status-calendar {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.status-dot-calendar {
+  background: #3B82F6;
+  animation: calendar-pulse 1.8s infinite;
+}
+
+@keyframes calendar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+@media (max-width: 480px) {
+  .toolbox-header {
+    gap: 14px;
+  }
+
+  .toolbox-header p {
+    font-size: 13px;
+  }
+
+  .toolbox-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .toolbox-word {
+    font-size: 15px;
+  }
+  .toolbox-social {
+  gap: 12px;
+  margin-left: 0;
+  flex-wrap: wrap;
+}
+}
+.toolbox-social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 1;
+  flex-wrap: wrap;
+}
+
+.toolbox-social a {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.toolbox-social a:hover {
+  color: #1677a8;
+  text-decoration: underline;
+}
+.toolbox-header {
+  position: relative;
+  isolation: isolate;
+  padding: 24px 22px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle, rgba(22, 119, 168, 0.06) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.toolbox-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(224, 242, 250, 0.65) 0%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+}
+  </style>
 </head>
 <body>
-
-    <div class="toolbox-container">
-        <header class="toolbox-header">
-            <img src="/.netlify/images?url=/logo.png&w=100&fm=webp" alt="@argelecciones" class="toolbox-logo" width="50" height="50">
-            <h1>@Argelecciones Toolbox</h1>
-            <p>Herramientas para el análisis electoral y legislativo de Argentina</p>
-        </header>
-
-        <div class="tools-grid">
-
-            <a href="electoagenda.html" class="tool-card card-calendario">
-                <div class="card-inner">
-                <div class="card-front">
-                <div class="tool-icon">📅</div>
-                <h3>Electoagenda</h3>
-                    </div>
-                <div class="card-back">
-                <p>Cronograma y seguimiento del calendario electoral nacional y provincial.</p>
-            </div>
+  <main class="toolbox-container">
+    <header class="toolbox-header">
+  <div class="toolbox-brand">
+    <img src="/.netlify/images?url=/logo.png&w=100&fm=webp" alt="@argelecciones" class="toolbox-logo" width="64" height="64">
+    <div class="toolbox-word">toolbox</div>
   </div>
-</a>
 
-            <a href="Radar-electoral.html" class="tool-card card-radar">
-                  <div class="card-inner">
-                <div class="card-front">
-                <div class="tool-icon">📡</div>
-                <h3>Radar Electoral</h3>
-                    </div>
-                       <div class="card-back">
-                <p>Últimas noticias y encuestas publicadas sobre reforma y proceso electoral en tiempo real.</p>
-           </div>
-  </div>
-</a>
+  <nav class="toolbox-social" aria-label="Redes de Argelecciones">
+  <a href="https://x.com/argelecciones" target="_blank" rel="noopener">X</a>
+  <a href="https://www.instagram.com/argelecciones/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://argelecciones.beehiiv.com/" target="_blank" rel="noopener">Newsletter ↗</a>
+</nav>
+</header>
 
-            <a href="congresometro.html" class="tool-card card-congreso">
-  <div class="card-inner">
-    <div class="card-front">
-      <div class="tool-icon">🏛️</div>
-      <h3>Congresómetro</h3>
-    </div>
-    <div class="card-back">
-      <p>Monitoreo dinámico de votaciones para ambas cámaras del Congreso y "busca quórum".</p>
-    </div>
-  </div>
-</a>
+    <nav class="tools-grid" aria-label="Herramientas de Argelecciones">
 
-            <a href="DHondt_v2.html" class="tool-card card-dhondt">
-                <div class="card-inner">
-    <div class="card-front">
-                <div class="tool-icon">📊</div>
-                <h3>Sistema D'Hondt</h3>
-        </div>
-    <div class="card-back">
-                <p>Distribución de bancas mediante cocientes proporcionales.</p>
-         </div>
-  </div>
-            </a>
+      <a href="https://argelecciones.github.io/base24/" class="tool-card featured">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+  <circle cx="10" cy="7" r="4"/>
+  <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Base 24</h2>
+          <p>Composición de las legislaturas y del Congreso. Remuneraciones, presupuestos e indicadores de transparencia, según disponibilidad.</p>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
 
-            <a href="hare.html" class="tool-card card-hare">
-                 <div class="card-inner">
-    <div class="card-front">
-                <div class="tool-icon">🧮</div>
-                <h3>Cociente Hare</h3>
-         </div>
-    <div class="card-back">
-                <p>Cálculo de reparto por residuo mayor (Provincia de Bs. As.).</p>
-             </div>
-  </div>
-            </a>
+      <a href="congresometro.html" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <path d="M3 21h18M4 10h16M5 10v9M9 10v9M15 10v9M19 10v9M2 21h20M12 3 2 8h20L12 3Z"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Congresómetro</h2>
+          <p>Simulación de votaciones en Diputados y el Senado. Composición por bloques y escenarios de quórum.</p>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
 
-            <a href="https://hemiciclo-arg.netlify.app/" class="tool-card card-hemicicloarg">
-                 <div class="card-inner">
-    <div class="card-front">
-                <div class="tool-icon">✏️</div>
-                <h3> Generador de hemiciclos</h3>
-         </div>
-    <div class="card-back">
-                <p>Visualización y diseño de cámaras legislativas.</p>
-            </div>
-  </div>
-            </a>
+      <a href="electoagenda.html" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h2"/></svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Electoagenda</h2>
+          <p>Cronograma y seguimiento del calendario electoral nacional, provincial y partidario.</p>
+		  <span class="tool-status tool-status-calendar">
+  <span class="status-dot status-dot-calendar"></span>
+  Exportá a tu calendario
+</span>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
 
-        </div>
+      <a href="Radar-electoral.html" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <path d="M4 3h16v18H4z"/>
+  <path d="M8 7h8M8 11h8M8 15h4"/>
+  <path d="M16 15h1"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Radar Electoral</h2>
+          <p>Seguimiento de noticias y encuestas sobre política y procesos electorales.</p>
+		  <span class="tool-status">
+  <span class="status-dot"></span>
+  Actualización diaria
+</span>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
 
-        <footer class="toolbox-footer">
-            <p>&copy; 2026 Desarrollado para <a href="https://x.com/argelecciones" target="_blank">@ArgElecciones</a> • Código de acceso abierto.</p>
-            <p style="margin-top:8px;"><a href="contacto.html">📩 Reportar error o sugerencia</a></p>
-        </footer>
-    </div>
+      <a href="DHondt_v2.html" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <rect x="5" y="2" width="14" height="20" rx="2"/>
+  <path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Sistema D'Hondt</h2>
+          <p>Distribución de bancas mediante el sistema de cocientes proporcionales.</p>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
 
+      <a href="hare.html" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <path d="M5 11V5h14v6"/>
+  <path d="M4 11h16v5H4zM6 16v5M18 16v5M4 21h16"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Cociente Hare</h2>
+          <p>Cálculo de distribución de bancas por cociente y residuo mayor en la provincia de Buenos Aires.</p>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
+
+      <a href="https://hemiciclo-arg.netlify.app/" class="tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+  <path d="m15 5 4 4M3 21l3.5-.7L20 6.8 17.2 4 3.7 17.5 3 21Z"/>
+  <path d="m14 7 3 3M3 21h18"/>
+</svg>
+        </span>
+        <span class="tool-copy">
+          <h2>Generador de hemiciclos</h2>
+          <p>Visualización y diseño de cámaras legislativas y sus bloques políticos listos para descargar.</p>
+		  <span class="tool-cta">Explorar <span>→</span></span>
+        </span>
+      </a>
+
+    </nav>
+
+    <footer class="toolbox-footer">
+      <p>&copy; 2026 Desarrollado para <a href="https://x.com/argelecciones" target="_blank" rel="noopener noreferrer">@ArgElecciones</a> · Código de acceso abierto.</p>
+      <p><a href="contacto.html">Reportar error o sugerencia</a></p>
+    </footer>
+  </main>
 </body>
 </html>
